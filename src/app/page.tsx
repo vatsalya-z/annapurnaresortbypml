@@ -31,6 +31,7 @@ import {
   HOME_BEST_OF_PURI_CARDS,
   PURI_EXPLORE_ATTRACTIONS,
 } from "@/data/puriTourism";
+import { ROOM_PRICE_CATEGORIES } from "@/data/roomPrices";
 import { BLOG_POSTS } from "@/data/blog";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomeGalleryPreview } from "@/components/sections/HomeGalleryPreview";
@@ -412,6 +413,85 @@ export default function HomePage() {
             >
               Enquire About Rooms
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 5B. EXPLORE OUR ROOMS (Exactly 3 Room Cards -> /room-prices) */}
+      <section
+        id="explore-our-rooms"
+        className="py-16 sm:py-24 bg-[var(--white)] border-b border-[var(--sand-border)]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="AC & Non-AC Rooms"
+            title="Explore Our Rooms"
+            subtitle="Choose a comfortable room for your stay in Puri."
+          />
+
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {ROOM_PRICE_CATEGORIES.map((room) => (
+              <StaggerItem key={room.id} className="h-full">
+                <article className="resort-card overflow-hidden flex flex-col h-full group bg-[var(--card)]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--sand)]">
+                    <Image
+                      src={room.image}
+                      alt={room.imageAlt}
+                      fill
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span
+                      className={`absolute top-3.5 left-3.5 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-wider uppercase shadow-sm ${
+                        room.isAc
+                          ? "bg-[var(--navy)] text-white"
+                          : "bg-[var(--white)] text-[var(--navy)] border border-[var(--sand-border)]"
+                      }`}
+                    >
+                      {room.acLabel}
+                    </span>
+                  </div>
+
+                  <div className="p-5 sm:p-6 flex flex-col flex-1">
+                    <h3 className="font-serif text-xl sm:text-[1.4rem] font-semibold text-[var(--navy)] leading-snug">
+                      {room.name}
+                    </h3>
+                    <p className="mt-2 text-sm text-[var(--slate)] leading-relaxed flex-1">
+                      {room.shortSummary}
+                    </p>
+
+                    <div className="mt-4 rounded-lg bg-[var(--sand)]/60 border border-[var(--sand-border)] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--teal)]">
+                        Indicative Snapshot*
+                      </span>
+                      <span className="text-sm font-semibold text-[var(--navy)]">
+                        {room.indicativeRateFormatted} / night
+                      </span>
+                    </div>
+
+                    <div className="mt-4 pt-1">
+                      <Link
+                        href={`/room-prices#${room.id}`}
+                        className="btn-secondary-teal w-full justify-center min-h-[46px] text-sm"
+                      >
+                        <span>View Details</span>
+                        <FaArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+
+          <p className="mt-5 text-center text-xs text-[var(--slate)]">
+            *Indicative historical reference snapshot per room, per night. Contact our 24-hour front desk to confirm live tariffs for your dates.
+          </p>
+
+          <div className="mt-8 text-center">
+            <Link href="/room-prices" className="btn-primary min-h-[46px]">
+              View All Room Prices
+            </Link>
           </div>
         </div>
       </section>

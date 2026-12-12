@@ -39,6 +39,14 @@ const ALL_SILO_PAGES: Record<string, RelatedPageLink> = {
       "Inspect exterior, AC guest room, dining room, reception, and Golden Beach surroundings photographs.",
     ctaLabel: "View Photo Gallery",
   },
+  "/room-prices": {
+    href: "/room-prices",
+    eyebrow: "Room Categories & Tariffs",
+    title: "AC & Non-AC Room Prices in Puri",
+    description:
+      "Compare Standard Non-AC, Deluxe AC, and Deluxe AC with Mattress rooms and indicative reference tariffs.",
+    ctaLabel: "Explore Room Prices",
+  },
   "/blog": {
     href: "/blog",
     eyebrow: "Puri Travel Journal",
@@ -59,11 +67,12 @@ const ALL_SILO_PAGES: Record<string, RelatedPageLink> = {
 
 export function getRelatedPages(currentPath: string): RelatedPageLink[] {
   const orderMap: Record<string, string[]> = {
-    "/about": ["/things-to-do-in-puri", "/gallery", "/contact"],
-    "/things-to-do-in-puri": ["/about", "/gallery", "/contact"],
-    "/gallery": ["/things-to-do-in-puri", "/about", "/contact"],
-    "/blog": ["/things-to-do-in-puri", "/about", "/contact"],
-    "/contact": ["/about", "/things-to-do-in-puri", "/gallery"],
+    "/about": ["/room-prices", "/things-to-do-in-puri", "/contact"],
+    "/room-prices": ["/gallery", "/about", "/contact"],
+    "/things-to-do-in-puri": ["/room-prices", "/about", "/contact"],
+    "/gallery": ["/room-prices", "/things-to-do-in-puri", "/contact"],
+    "/blog": ["/things-to-do-in-puri", "/room-prices", "/contact"],
+    "/contact": ["/room-prices", "/about", "/things-to-do-in-puri"],
   };
 
   const keys = orderMap[currentPath] ?? ["/", "/things-to-do-in-puri", "/contact"];

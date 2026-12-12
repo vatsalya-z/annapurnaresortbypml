@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  FaBars,
+  FaBed,
   FaBookOpen,
   FaChevronRight,
+  FaCompass,
   FaHome,
   FaImages,
   FaInfoCircle,
@@ -13,9 +16,10 @@ import {
   FaRegCalendarAlt,
   FaWhatsapp,
 } from "react-icons/fa";
-import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
+import { HiOutlineX } from "react-icons/hi";
 import { RESORT_INFO } from "@/data/resort";
 import { trackResortEvent } from "@/lib/seo/analytics";
+import { useBookingModal } from "@/components/common/BookingModalProvider";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: FaHome },
@@ -25,8 +29,19 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact", icon: FaPhoneAlt },
 ] as const;
 
+const MOBILE_DRAWER_LINKS = [
+  { href: "/", label: "Home", icon: FaHome },
+  { href: "/about", label: "About", icon: FaInfoCircle },
+  { href: "/room-prices", label: "Room Prices", icon: FaBed },
+  { href: "/gallery", label: "Gallery", icon: FaImages },
+  { href: "/things-to-do-in-puri", label: "Things to Do in Puri", icon: FaCompass },
+  { href: "/blog", label: "Blog", icon: FaBookOpen },
+  { href: "/contact", label: "Contact", icon: FaPhoneAlt },
+] as const;
+
 export function Navbar() {
   const pathname = usePathname();
+  const { openBookingModal } = useBookingModal();
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -186,32 +201,36 @@ export function Navbar() {
 
           {/* Right: Desktop Book Your Stay CTA + Mobile-Only Hamburger */}
           <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden lg:inline-flex btn-primary !rounded-[6px] !py-3 !px-5 text-xs uppercase tracking-[0.14em] whitespace-nowrap"
-            >
-              <FaRegCalendarAlt className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Book Your Stay</span>
-            </a>
+            <div className="hidden lg:block">
+              <button
+                type="button"
+                onClick={() => {
+                  trackResortEvent("booking_modal_open", { placement: "navbar" });
+                  openBookingModal();
+                }}
+                className="btn-primary !rounded-[6px] !py-3 !px-5 text-xs uppercase tracking-[0.14em] whitespace-nowrap"
+              >
+                <FaRegCalendarAlt className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Book Your Stay</span>
+              </button>
+            </div>
 
             <button
               type="button"
-              onClick={openDrawer}
+              onClick={drawerOpen ? closeDrawer : openDrawer}
               aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
               className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-[8px] transition-colors duration-200 cursor-pointer active:scale-95 ${
                 useSolidLightNav
-                  ? "text-[var(--navy)] hover:bg-[var(--sand)]"
-                  : "text-[var(--white)] hover:bg-[rgba(255,253,249,0.14)]"
+                  ? "text-[var(--navy)] bg-[var(--sand)]/55 border border-[var(--sand-border)] hover:bg-[var(--sand)]"
+                  : "text-[var(--white)] bg-[rgba(18,54,74,0.42)] border border-[rgba(245,235,221,0.3)] hover:bg-[rgba(18,54,74,0.65)]"
               }`}
             >
               {drawerOpen ? (
-                <HiOutlineX className="w-7 h-7 transition-transform duration-200" aria-hidden="true" />
+                <HiOutlineX className="w-6 h-6 transition-transform duration-200" aria-hidden="true" />
               ) : (
-                <HiOutlineMenuAlt3 className="w-7 h-7 transition-transform duration-200" aria-hidden="true" />
+                <FaBars className="w-5 h-5 transition-transform duration-200" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -223,13 +242,12 @@ export function Navbar() {
         ref={dialogRef}
         id="mobile-nav-drawer"
         aria-label="Mobile navigation"
-        closedby="any"
         onClick={handleBackdropClick}
         className="mobile-drawer m-0 ml-auto h-dvh max-h-dvh w-[86vw] max-w-sm bg-[var(--white)] text-[var(--navy)] p-0 border-l border-[var(--sand-border)] shadow-2xl"
       >
-        <div className="flex flex-col h-full justify-between">
+        <div className="flex flex-col h-full justify-between overflow-hidden">
           {/* Drawer Header with Logo & Close Button */}
-          <div>
+          <div className="flex-1 min-h-0 flex flex-col">
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--sand-border)] bg-[var(--sand)]">
               <Link
                 href="/"
@@ -281,8 +299,8 @@ export function Navbar() {
             </div>
 
             {/* Vertical Navigation Links with React Icons & Separators */}
-            <nav aria-label="Drawer navigation links" className="px-4 py-3 divide-y divide-[var(--sand-border)]">
-              {NAV_LINKS.map((item) => {
+            <nav aria-label="Drawer navigation links" className="px-4 py-3 divide-y divide-[var(--sand-border)] overflow-y-auto">
+              {MOBILE_DRAWER_LINKS.map((item) => {
                 const Icon = item.icon;
                 const isActive =
                   item.href === "/"
@@ -335,7 +353,7 @@ export function Navbar() {
                   trackResortEvent("whatsapp_click", { placement: "mobile_drawer" });
                   closeDrawer();
                 }}
-                className="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-4 py-3 rounded-[8px] bg-[#25D366] text-[var(--white)] font-semibold text-sm shadow-xs hover:brightness-95 active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center gap-1.5 w-full min-h-[48px] px-3 py-3 rounded-[8px] bg-[#25D366] text-[var(--white)] font-semibold text-[13px] sm:text-sm whitespace-nowrap shadow-xs hover:brightness-95 active:scale-[0.98] transition-all"
               >
                 <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>WhatsApp Us</span>
@@ -346,7 +364,7 @@ export function Navbar() {
                   trackResortEvent("phone_click", { placement: "mobile_drawer" });
                   closeDrawer();
                 }}
-                className="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-4 py-3 rounded-[8px] bg-[var(--navy)] text-[var(--white)] font-semibold text-sm shadow-xs hover:bg-[var(--teal)] active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center gap-1.5 w-full min-h-[48px] px-3 py-3 rounded-[8px] bg-[var(--navy)] text-[var(--white)] font-semibold text-[13px] sm:text-sm whitespace-nowrap shadow-xs hover:bg-[var(--teal)] active:scale-[0.98] transition-all"
               >
                 <FaPhoneAlt className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Call Now</span>

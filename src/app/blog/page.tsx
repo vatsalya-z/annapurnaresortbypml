@@ -3,6 +3,7 @@ import { BLOG_FAQS } from "@/data/blog";
 import { PageHero } from "@/components/sections/PageHero";
 import { BlogListClient } from "@/components/sections/BlogListClient";
 import { DirectBookingBanner } from "@/components/sections/DirectBookingBanner";
+import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { JsonLd } from "@/components/common/JsonLd";
@@ -78,6 +79,15 @@ export default function BlogPage() {
       </section>
 
       <RelatedPages currentPath="/blog" bgSand={false} />
+
+      <FinalCtaSection
+        showContent
+        overlay="none"
+        eyebrow="Annapurna Resort by PML"
+        title="Plan Your Relaxing Stay in Puri"
+        description="Experience warm hospitality just a 2–3 minute walk from Puri Sea Beach and minutes from Shree Jagannath Temple."
+        ctaLabel="Book Your Stay"
+      />
     </>
   );
 }

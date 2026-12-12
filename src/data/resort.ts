@@ -26,11 +26,11 @@ export const RESORT_INFO = {
   },
   hours: "24-Hour Front Desk & Guest Assistance",
   googleMapsUrl:
-    "https://www.google.com/maps/place/Annapurna+resort+by+Pml/@19.7902275,85.8059594,819m/",
+    "https://www.google.com/maps/place/Annapurna+resort+by+Pml/@19.7845302,85.7993768,3001m/data=!3m1!1e3!4m21!1m11!3m10!1s0x3a19c50006aedb83:0xc6d7f43aad85e90f!2sAnnapurna+resort+by+Pml!5m2!4m1!1i2!8m2!3d19.7902243!4d85.8059492!10e7!16s%2Fg%2F11vy_8kvyt!3m8!1s0x3a19c50006aedb83:0xc6d7f43aad85e90f!5m2!4m1!1i2!8m2!3d19.7902243!4d85.8059492!16s%2Fg%2F11vy_8kvyt?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   googleDirectionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=19.7902243,85.8059492",
   googleMapsEmbedUrl:
-    "https://www.google.com/maps?q=19.7902243,85.8059492&z=16&output=embed",
+    "https://www.google.com/maps?q=Annapurna+resort+by+Pml,+Puri&ll=19.7902243,85.8059492&z=16&output=embed",
   whatsappDefaultMessage:
     "Hello Annapurna Resort by PML, I would like to enquire about room availability and booking.",
 } as const;

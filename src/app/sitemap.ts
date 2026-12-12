@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
+    "/room-prices",
     "/things-to-do-in-puri",
     "/about",
     "/gallery",

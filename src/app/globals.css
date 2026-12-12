@@ -17,6 +17,7 @@
     scroll-behavior: smooth;
     color: var(--navy);
     background-color: var(--white);
+    overflow-x: clip;
   }
 
   body {
@@ -58,6 +59,7 @@
   }
 }
 
+@layer components {
 /* Primary & Secondary Button Tokens */
 .btn-primary {
   display: inline-flex;
@@ -246,6 +248,7 @@
   .resort-card:hover img {
     transform: scale(1.05);
   }
+}
 }
 
 /* Subtle Hero Ken Burns Zoom (1 -> 1.05 over 8s) */

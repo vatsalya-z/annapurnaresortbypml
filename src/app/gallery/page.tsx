@@ -107,7 +107,14 @@ export default function GalleryPage() {
       <RelatedPages currentPath="/gallery" bgSand={true} />
 
       {/* 9. Final CTA */}
-      <FinalCtaSection />
+      <FinalCtaSection
+        showContent
+        overlay="none"
+        eyebrow="Annapurna Resort by PML"
+        title="Plan Your Relaxing Stay in Puri"
+        description="Experience warm hospitality just a 2–3 minute walk from Puri Sea Beach and minutes from Shree Jagannath Temple."
+        ctaLabel="Book Your Stay"
+      />
     </>
   );
 }

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWidgets } from "@/components/common/FloatingWidgets";
+import { BookingModalProvider } from "@/components/common/BookingModalProvider";
 import { JsonLd } from "@/components/common/JsonLd";
 import { Analytics } from "@/components/seo/Analytics";
 import { RESORT_INFO } from "@/data/resort";
@@ -95,10 +96,12 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col">
         <Analytics />
         <JsonLd data={[resortSchema, websiteSchema]} />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <FloatingWidgets />
+        <BookingModalProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <FloatingWidgets />
+        </BookingModalProvider>
       </body>
     </html>
   );

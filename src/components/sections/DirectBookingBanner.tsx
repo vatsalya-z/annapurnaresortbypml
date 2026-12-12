@@ -2,12 +2,9 @@ import Image from "next/image";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { RESORT_INFO } from "@/data/resort";
 import { Reveal } from "@/components/common/MotionPrimitives";
+import { BookingTriggerButton } from "@/components/common/BookingTriggerButton";
 
 export function DirectBookingBanner() {
-  const whatsappUrl = `https://wa.me/${RESORT_INFO.phone.whatsappRaw}?text=${encodeURIComponent(
-    RESORT_INFO.whatsappDefaultMessage
-  )}`;
-
   return (
     <section
       aria-label="Direct Booking Banner"
@@ -38,15 +35,13 @@ export function DirectBookingBanner() {
             Connect directly with our 24-hour front desk at Annapurna Resort by PML to check room availability and confirm your Puri stay.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <BookingTriggerButton
+              placement="direct_booking_banner"
               className="btn-primary w-full sm:w-auto"
             >
               <FaWhatsapp className="w-4 h-4" aria-hidden="true" />
               <span>Book Direct</span>
-            </a>
+            </BookingTriggerButton>
             <a
               href={`tel:${RESORT_INFO.phone.primaryRaw}`}
               className="btn-secondary-light !bg-[rgba(18,54,74,0.56)] w-full sm:w-auto"

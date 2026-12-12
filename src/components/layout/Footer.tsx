@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { RESORT_INFO } from "@/data/resort";
+import { BookingTriggerButton } from "@/components/common/BookingTriggerButton";
 
 const FOOTER_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/room-prices", label: "Room Prices" },
   { href: "/gallery", label: "Gallery" },
   { href: "/things-to-do-in-puri", label: "Things to Do" },
   { href: "/blog", label: "Blog" },
@@ -18,7 +20,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[var(--navy)] text-[var(--white)] border-t border-[rgba(229,214,192,0.22)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-9 md:gap-10 text-center md:text-left">
           {/* 1. Resort Logo & Description */}
           <div className="flex flex-col items-center md:items-start">
@@ -32,14 +34,12 @@ export function Footer() {
               A peaceful coastal resort located behind the Puri Lighthouse in Baliapanda Housing Board Colony, just a 2 to 3-minute walk from Puri Sea Beach.
             </p>
             <div className="mt-6 w-full max-w-xs md:w-auto">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BookingTriggerButton
+                placement="footer"
                 className="btn-primary text-sm w-full md:w-auto md:!py-2.5 md:!px-5"
               >
                 Book Your Stay
-              </a>
+              </BookingTriggerButton>
             </div>
           </div>
 

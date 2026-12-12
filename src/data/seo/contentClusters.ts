@@ -15,7 +15,7 @@ export const CONTENT_CLUSTERS: readonly ContentCluster[] = [
     pillarPath: "/",
     pillarTitle: "Annapurna Resort by PML — Coastal Stay Near Puri Golden Beach",
     intent: "Local / Transactional",
-    supportingPaths: ["/about", "/gallery", "/contact"],
+    supportingPaths: ["/room-prices", "/about", "/gallery", "/contact"],
     coreTopics: [
       "2–3 minute walk to Puri Sea Beach",
       "Baliapanda Housing Board Colony behind Puri Lighthouse",

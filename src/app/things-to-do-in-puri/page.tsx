@@ -376,27 +376,36 @@ export default function ThingsToDoInPuriPage() {
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {nearResortPlaces.map((place) => (
               <StaggerItem key={place.id} className="h-full">
-                <div className="resort-card p-6 h-full flex flex-col justify-between group">
+                <article className="resort-card overflow-hidden h-full flex flex-col justify-between group">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="w-10 h-10 rounded-[8px] bg-[var(--sand)] border border-[var(--sand-border)] flex items-center justify-center text-[var(--teal)] group-hover:bg-[var(--teal)] group-hover:text-[var(--white)] transition-colors">
-                        <FaMapMarkerAlt className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                      <span className="px-2.5 py-1 rounded-[4px] bg-[var(--sand)] border border-[var(--sand-border)] text-[10px] font-semibold uppercase tracking-wider text-[var(--navy)]">
-                        {place.category}
-                      </span>
+                    {place.image && (
+                      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--white)]">
+                        <Image
+                          src={place.image}
+                          alt={place.imageAlt ?? place.name}
+                          fill
+                          loading="lazy"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+                    <div className="p-5 sm:p-6">
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--teal)]">
+                          <FaMapMarkerAlt className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{place.distanceNote}</span>
+                        </span>
+                      </div>
+                      <h3 className="text-xl font-semibold text-[var(--navy)]">
+                        {place.name}
+                      </h3>
+                      <p className="mt-2 text-sm text-[var(--slate)] leading-relaxed">
+                        {place.description}
+                      </p>
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--teal)]">
-                      {place.distanceNote}
-                    </p>
-                    <h3 className="text-xl font-semibold text-[var(--navy)] mt-1.5">
-                      {place.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-[var(--slate)] leading-relaxed">
-                      {place.description}
-                    </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[var(--sand-border)]">
+                  <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[var(--sand-border)]">
                     <a
                       href={place.mapQueryUrl}
                       target="_blank"
@@ -407,7 +416,7 @@ export default function ThingsToDoInPuriPage() {
                       <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
                     </a>
                   </div>
-                </div>
+                </article>
               </StaggerItem>
             ))}
           </StaggerContainer>

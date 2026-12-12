@@ -800,13 +800,16 @@ export default function AboutPage() {
             ))}
           </StaggerContainer>
 
-          <div className="mt-10 text-center">
-            <Link href="/things-to-do-in-puri" className="btn-primary w-full sm:w-auto group">
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <Link href="/things-to-do-in-puri" className="btn-primary w-full sm:w-auto justify-center min-h-[46px] group">
               <span>Explore Things to Do in Puri</span>
               <FaArrowRight
                 className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
               />
+            </Link>
+            <Link href="/room-prices" className="btn-secondary-teal w-full sm:w-auto justify-center min-h-[46px]">
+              <span>View Room Prices</span>
             </Link>
           </div>
         </div>

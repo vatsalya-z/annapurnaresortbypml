@@ -15,6 +15,7 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/common/MotionPrimitives";
+import { BookingTriggerButton } from "@/components/common/BookingTriggerButton";
 
 const CONNECTIVITY_BADGES = [
   {
@@ -164,14 +165,12 @@ export function ContactMapSection() {
                 >
                   Call Resort
                 </a>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <BookingTriggerButton
+                  placement="contact_map_section"
                   className="btn-primary flex-1 min-w-[150px]"
                 >
                   Book Your Stay
-                </a>
+                </BookingTriggerButton>
               </div>
             </div>
           </Reveal>

@@ -2,7 +2,8 @@ export type ResortEventName =
   | "whatsapp_click"
   | "phone_click"
   | "directions_click"
-  | "enquiry_submit";
+  | "enquiry_submit"
+  | "booking_modal_open";
 
 declare global {
   interface Window {
@@ -11,9 +12,7 @@ declare global {
   }
 }
 
-/**
- * Fires lightweight, non-PII conversion events to GA4 / GTM when configured.
- */
+
 export function trackResortEvent(
   eventName: ResortEventName,
   params: Record<string, string> = {}

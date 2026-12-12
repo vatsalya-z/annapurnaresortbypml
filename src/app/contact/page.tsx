@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -14,6 +13,7 @@ import {
 import { CONTACT_FAQS, NEARBY_ATTRACTIONS, RESORT_INFO } from "@/data/resort";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import {
@@ -121,15 +121,13 @@ export default function ContactPage() {
         ]}
       />
 
-      {/* 1. Compact Contact Hero (No Gradient) */}
+      {/* 1. Contact Hero (Matches About Hero layout & design) */}
       <PageHero
-        compact
-        overlay="solid"
         eyebrow="Get In Touch"
         title="We'd Love to Hear From You"
         description="Have questions about room availability, family stays, or reaching Baliapanda in Puri? Reach our 24-hour front desk directly."
-        imageSrc="/images/gallery/resort-exterior.webp"
-        imageAlt="Coastal resort entrance of Annapurna Resort by PML in Baliapanda, Puri"
+        imageSrc="/images/hero-resort-desktop.webp"
+        imageAlt="Coastal architecture and palm-lined courtyard at Annapurna Resort by PML in Baliapanda, Puri"
         breadcrumbLabel="Contact Us"
       />
 
@@ -448,56 +446,16 @@ export default function ContactPage() {
       {/* 7. Related Pages */}
       <RelatedPages currentPath="/contact" bgSand={true} />
 
-      {/* 8. Unique Contact Final CTA */}
-      <section className="relative py-20 sm:py-28 overflow-hidden bg-[var(--navy)]">
-        <Image
-          src="/images/contact/contact-cta.webp"
-          alt="Dusk courtyard and veranda ambiance at Annapurna Resort by PML in Puri"
-          fill
-          loading="lazy"
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div
-          className="absolute inset-0 bg-[rgba(18,54,74,0.68)]"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[var(--sand)] mb-3">
-              Plan Your Stay
-            </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[var(--white)] leading-tight">
-              Your Comfortable Stay Awaits at Annapurna Resort
-            </h2>
-            <p className="mt-4 max-w-xl mx-auto text-base sm:text-lg text-[var(--sand)] leading-relaxed">
-              Get in touch with our team and plan your next visit to Puri.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 max-w-md sm:max-w-none mx-auto">
-              <a
-                href="#enquiry-form"
-                className="btn-primary min-h-[50px] px-7 py-3.5 text-sm sm:text-base w-full sm:w-auto group"
-              >
-                <span>Book Your Stay</span>
-                <FaArrowRight
-                  className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary-light !bg-[rgba(18,54,74,0.56)] min-h-[50px] px-7 py-3.5 text-sm sm:text-base w-full sm:w-auto"
-              >
-                <FaWhatsapp className="w-4 h-4 shrink-0 text-[#25D366]" aria-hidden="true" />
-                <span>WhatsApp Us</span>
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* 8. Contact Final CTA (Using shared Home CTA component with unique Contact image) */}
+      <FinalCtaSection
+        showContent
+        imageSrc="/images/contact/contact-cta.webp"
+        imageAlt="Dusk courtyard and veranda ambiance at Annapurna Resort by PML in Puri"
+        eyebrow="Plan Your Stay"
+        title="Your Comfortable Stay Awaits at Annapurna Resort"
+        description="Get in touch with our team and plan your next visit to Puri."
+        ctaLabel="Book Your Stay"
+      />
     </>
   );
 }
